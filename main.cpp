@@ -251,8 +251,9 @@ static BOOL UpdateTrayIcon(BOOL add) {
 
     WCHAR status[32];
     GetStatusText(status, ARRAYSIZE(status));
+    const BOOL isOff = !g_valueExists || g_value == 0;
     swprintf_s(data.szTip, ARRAYSIZE(data.szTip), L"DlssIndicator: %ls\nLeft-click: turn %ls",
-               status, g_valueExists && g_value == 0 ? L"ON" : L"OFF");
+               status, isOff ? L"ON" : L"OFF");
 
     BOOL succeeded = Shell_NotifyIconW(add ? NIM_ADD : NIM_MODIFY, &data);
     if (succeeded) {
@@ -349,7 +350,8 @@ static void MeasureTrayMenuItem(MEASUREITEMSTRUCT* measure) {
 static void DrawTrayMenuItem(const DRAWITEMSTRUCT* draw) {
     const TrayMenuItem* item = reinterpret_cast<const TrayMenuItem*>(draw->itemData);
     const BOOL dark = IsDarkSystemTheme();
-    const BOOL selected = (draw->itemState & ODS_SELECTED) != 0 && !item->disabled;
+    const BOOL selected = (draw->itemState & ODS_SELECTED) != 0
+        && !item->disabled && !item->separator;
     const COLORREF background = dark
         ? (selected ? RGB(62, 62, 62) : RGB(32, 32, 32))
         : (selected ? RGB(220, 235, 252) : RGB(249, 249, 249));
@@ -472,7 +474,8 @@ static void ApplyValue(DWORD value) {
 
 static void ToggleBinaryValue() {
     UpdateTrayIcon(FALSE);
-    ApplyValue(g_valueExists && g_value == 0 ? 1024 : 0);
+    const BOOL isOff = !g_valueExists || g_value == 0;
+    ApplyValue(isOff ? 1024 : 0);
 }
 
 static void SetAutoStartFromMenu(BOOL enabled) {
