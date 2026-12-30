@@ -8,7 +8,9 @@ NVIDIA DLSS has a hidden debug overlay that, when enabled, shows the active DLSS
 | `1` | Blue `DEV` letters (dev DLLs only) |
 | `1024` | Full text overlay (SR/RR bottom-left + DLSS-G top) |
 
-The tray icon shows the current value: red `OFF`  for `0`, blue `DEV`  for `1`, or green `ON` for `1024`. Left-click toggles immediately: `0` switches to `1024`, while any other value (including `1`) switches to `0`. Right-click opens the full menu, including `DEV` (`1`), refresh, Registry Editor, options to enable or disable startup with Windows, and exit.
+The tray icon shows the current value: red `OFF` for `0` or a missing value, blue `DEV` for `1`, or green `ON` for `1024`. A missing value is treated as off; the menu displays `Current: OFF (not set)` without selecting the `OFF (0)` radio item. Left-click toggles immediately: `0` or missing switches to `1024`, while any other value (including `1`) switches to `0`. Right-click opens the full menu, including `DEV` (`1`), refresh, Registry Editor, options to enable or disable startup with Windows, and exit. Choosing `Open in Registry Editor (copies path)` copies the registry key path to the clipboard.
+
+Keyboard: press `Win+B`, use the arrow keys to select the tray icon, then press `Enter` or `Space` to toggle. `Shift+F10` or the Menu key opens the menu at the icon.
 
 ## Usage
 
